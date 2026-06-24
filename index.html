@@ -1,217 +1,439 @@
-import React, { useState } from 'react';
-import { Search, Database, Fingerprint, Activity, Terminal } from 'lucide-react';
-
-const MOELibraryV4_3 = () => {
-  const [searchTerm, setSearchTerm] = useState('');
-  const [activeFilter, setActiveFilter] = useState('ALL');
-
-  const libraryDatabase = [
-    // --- DOMAIN S: STRATEGY & ARCHITECTURE (SYS-B) ---
-    { id: 'SYS-B001', type: 'MASTER', title: 'Blue Ocean Strategy', author: 'Kim & Mauborgne', category: 'Strategy' },
-    { id: 'SYS-B002', type: 'MASTER', title: 'The Startup Way', author: 'Eric Ries', category: 'Innovation' },
-    { id: 'SYS-B003', type: 'MASTER', title: 'Build', author: 'Tony Fadell', category: 'Productization' },
-    { id: 'SYS-B004', type: 'MASTER', title: 'The First 90 Days', author: 'Michael Watkins', category: 'Transition' },
-    { id: 'SYS-B005', type: 'MASTER', title: 'Chaos Monkeys', author: 'Garcia Martinez', category: 'Metrics' },
-    { id: 'SYS-B006', type: 'MASTER', title: 'Write Your Business Plan', author: 'Entrepreneur Media', category: 'Core' },
-    { id: 'SYS-B007', type: 'MASTER', title: 'The Personal MBA', author: 'Josh Kaufman', category: 'Business OS' },
-    { id: 'SYS-B008', type: 'MASTER', title: 'Insane Mode', author: 'Hamish McKenzie', category: 'Disruption' },
-    { id: 'SYS-B009', type: 'MASTER', title: 'Solved', author: 'Andrew Wear', category: 'Problem Solving' },
-    { id: 'SYS-B010', type: 'MASTER', title: 'Designing Here/Now', author: 'Core77', category: 'Architecture' },
-    { id: 'SYS-B011', type: 'MASTER', title: 'The Genuine Market', author: 'Zhu Haijiu', category: 'Action & Rule' },
-    { id: 'SYS-B012', type: 'MASTER', title: 'Contagious', author: 'Jonah Berger', category: 'Viral Mechanics' },
-    { id: 'SYS-B013', type: 'MASTER', title: 'Alien Thinking', author: 'Bouquet, Barsoux, Wade', category: 'Strategy' },
-
-    // --- DOMAIN P: PSYCHOLOGY & NEGOTIATION (SYS-P) ---
-    { id: 'SYS-P001', type: 'MASTER', title: 'Thinking, Fast and Slow', author: 'Daniel Kahneman', category: 'Systems 1/2' },
-    { id: 'SYS-P002', type: 'MASTER', title: 'The Almanack of Naval', author: 'Eric Jorgenson', category: 'Leverage' },
-    { id: 'SYS-P003', type: 'MASTER', title: 'Secrets of the Millionaire Mind', author: 'T. Harv Eker', category: 'Wealth' },
-    { id: 'SYS-P004', type: 'MASTER', title: 'The 48 Laws of Power', author: 'Robert Greene', category: 'Politics' },
-    { id: 'SYS-P005', type: 'MASTER', title: 'Think Again', author: 'Adam Grant', category: 'Unlearning' },
-    { id: 'SYS-P006', type: 'MASTER', title: 'The 7 Habits', author: 'Stephen Covey', category: 'Habits' },
-    { id: 'SYS-P007', type: 'MASTER', title: 'Think and Grow Rich', author: 'Napoleon Hill', category: 'Mindset' },
-    { id: 'SYS-P008', type: 'MASTER', title: '101 Essays', author: 'Brianna Wiest', category: 'Reprogramming' },
-    { id: 'SYS-P009', type: 'MASTER', title: 'Super Control Techniques', author: 'Cao Junli', category: 'Negotiation' },
-
-    // --- DOMAIN E: ECONOMICS, GAME THEORY & SYSTEMS (SYS-E) ---
-    { id: 'SYS-E001', type: 'MASTER', title: '50 Economics Classics', author: 'Tom Butler-Bowdon', category: 'Macro' },
-    { id: 'SYS-E002', type: 'MASTER', title: 'The Great Economists', author: 'Linda Yueh', category: 'Macro' },
-    { id: 'SYS-E003', type: 'MASTER', title: 'Fifty Things That Made the Modern Economy', author: 'Tim Harford', category: 'Systems' },
-    { id: 'SYS-E004', type: 'MASTER', title: 'Game Theory', author: 'Ken Binmore', category: 'Strategy' },
-    { id: 'SYS-E005', type: 'MASTER', title: 'Negotiating 101', author: 'Peter Sander', category: 'Tactics' },
-    { id: 'SYS-E006', type: 'MASTER', title: 'Million Dollar Math', author: 'Hugh Barker', category: 'Risk' },
-    { id: 'SYS-E007', type: 'MASTER', title: 'The Black Swan', author: 'Nassim Taleb', category: 'Risk' },
-
-    // --- DOMAIN T: TECHNOLOGY & FUTURE SCENARIOS (SYS-T) ---
-    { id: 'SYS-T001', type: 'MASTER', title: 'Simply AI', author: 'DK', category: 'Future Systems' },
-    { id: 'SYS-T002', type: 'MASTER', title: 'The Art of Invisibility', author: 'Kevin Mitnick', category: 'Security' },
-    { id: 'SYS-T003', type: 'MASTER', title: 'The Messenger', author: 'Peter Loftus', category: 'Bio-Biz' },
-    { id: 'SYS-T004', type: 'MASTER', title: 'Earth: The Sequel', author: 'Fred Krupp', category: 'Future' },
-    { id: 'SYS-T005', type: 'MASTER', title: 'The Singularity is Near', author: 'Ray Kurzweil', category: 'Technology' },
-
-    // --- DOMAIN C: CULTURE, HISTORY & HUMANITY (SYS-C) ---
-    { id: 'SYS-C001', type: 'MASTER', title: '#NewPower', author: 'Heimans & Timms', category: 'Community' },
-    { id: 'SYS-C002', type: 'MASTER', title: 'Lu Xun\'s Essays', author: 'Lu Xun', category: 'Culture' },
-    { id: 'SYS-C003', type: 'MASTER', title: 'The True Story of Ah Q', author: 'Lu Xun', category: 'Ego Death' },
-    { id: 'SYS-C004', type: 'MASTER', title: 'Straight to Hell', author: 'John LeFevre', category: 'Finance Culture' },
-    { id: 'SYS-C005', type: 'MASTER', title: 'The Governance of China IV', author: 'Xi Jinping', category: 'Sovereignty' },
-
-    // --- DOMAIN KIN: HARDWARE / BIOMECHANICS (KIN-B) ---
-    { id: 'KIN-B001', type: 'MASTER', title: 'Becoming Supernatural', author: 'Dr. Joe Dispenza', category: 'Hardware' },
-    { id: 'KIN-B002', type: 'MASTER', title: 'The Power of Now', author: 'Eckhart Tolle', category: 'Presence' },
-    { id: 'KIN-B003', type: 'MASTER', title: 'Cubed', author: 'Erno Rubik', category: 'Spatial Dynamics' },
-    { id: 'KIN-B004', type: 'MASTER', title: 'The Lincoln Highway', author: 'Amor Towles', category: 'Narrative' },
-    { id: 'KIN-B005', type: 'MASTER', title: 'When Breath Becomes Air', author: 'Paul Kalanithi', category: 'Mortality' },
-    { id: 'KIN-B006', type: 'MASTER', title: 'Philanthropy', author: 'Paul Vallely', category: 'Legacy' },
-    { id: 'KIN-B007', type: 'MASTER', title: 'The Human Brain', author: 'Susan Greenfield', category: 'Cognitive RAM' },
-    { id: 'KIN-B008', type: 'MASTER', title: 'Skeptics\' Guide', author: 'Steven Novella', category: 'Logic' },
-    { id: 'KIN-B009', type: 'MASTER', title: 'Particle at the End of the Universe', author: 'Sean Carroll', category: 'Physics' },
-    { id: 'KIN-B010', type: 'MASTER', title: 'Woo\'s Wonderful World of Math', author: 'Eddie Woo', category: 'Math' },
-    { id: 'KIN-B011', type: 'MASTER', title: 'Amazing Memory', author: 'Dominic O\'Brien', category: 'Focus' },
-    { id: 'KIN-B012', type: 'CLIENT', title: 'Your Intuition Led You Here', author: 'Naranjo & Vargas', category: 'Rituals' },
-    { id: 'KIN-B013', type: 'OFFLINE', title: 'White Nights', author: 'Fyodor Dostoyevsky', category: 'Decompression' },
-    { id: 'KIN-B014', type: 'MASTER', title: 'Before We Forget Kindness', author: 'Toshikazu Kawaguchi', category: 'Decompression' },
-    { id: 'KIN-B015', type: 'MASTER', title: 'Quantum Mechanics', author: 'Susskind & Friedman', category: 'Physics' },
-
-    // --- DOMAIN KIN-N: NEUROSCIENCE CORE (KIN-N) ---
-    { id: 'KIN-N001', type: 'MASTER', title: 'Neuroscience Mod 1: Fundamental Concepts', author: 'Efficient Coach', category: 'Neuroanatomy' },
-    { id: 'KIN-N002', type: 'MASTER', title: 'Neuroscience Mod 2: Memory', author: 'Efficient Coach', category: 'Cognitive RAM' },
-    { id: 'KIN-N003', type: 'MASTER', title: 'Neuroscience Mod 3: Learning', author: 'Efficient Coach', category: 'Neuroplasticity' },
-    { id: 'KIN-N004', type: 'MASTER', title: 'Neuroscience Mod 4: Attention', author: 'Efficient Coach', category: 'Alertness' },
-    { id: 'KIN-N005', type: 'MASTER', title: 'Neuroscience Mod 5: Language', author: 'Efficient Coach', category: 'Communication' },
-    { id: 'KIN-N006', type: 'MASTER', title: 'Neuroscience Mod 6: Emotions', author: 'Efficient Coach', category: 'Psychophysiology' },
-    { id: 'KIN-N007', type: 'MASTER', title: 'Neuroscience Mod 7: Neurophysiology of Addictions', author: 'Efficient Coach', category: 'Dopamine' },
-    { id: 'KIN-N008', type: 'MASTER', title: 'Neuroscience Mod 8: Addictions (Treatment)', author: 'Efficient Coach', category: 'Therapy' },
-    { id: 'KIN-N009', type: 'MASTER', title: 'Neuroscience Mod 9: Motivation', author: 'Efficient Coach', category: 'Ventral Striatum' },
-    { id: 'KIN-N010', type: 'MASTER', title: 'Neuroscience Mod 10: Everyday Life', author: 'Efficient Coach', category: 'Optimization' },
-
-    // --- DOMAIN MET: FUEL / METABOLICS (MET-) ---
-    { id: 'MET-001', type: 'MASTER', title: 'Healthbar SOP v1.0', author: 'Internal', category: 'Floor Logic' },
-    { id: 'MET-002', type: 'CLIENT', title: 'The 3L Fluid Command', author: 'Internal', category: 'Hydration' },
-    { id: 'MET-003', type: 'OFFLINE', title: 'Clinical Thermodynamics', author: 'Pending', category: 'Fuel' }
-  ];
-
-  const filterOptions = [
-    { label: 'ALL ASSETS', prefix: 'ALL' },
-    { label: 'SYS- (ENTERPRISE)', prefix: 'SYS' },
-    { label: 'KIN- (HARDWARE)', prefix: 'KIN' },
-    { label: 'MET- (FUEL)', prefix: 'MET' }
-  ];
-
-  const filteredAssets = libraryDatabase.filter(asset => {
-    const matchesFilter = activeFilter === 'ALL' || asset.id.startsWith(activeFilter);
-    const matchesSearch = asset.title.toLowerCase().includes(sexarchTerm.toLowerCase()) || 
-                          asset.author.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                          asset.id.toLowerCase().includes(searchTerm.toLowerCase());
-    return matchesFilter && matchesSearch;
-  });
-
-  return (
-    <div className="bg-[#050505] min-h-screen text-gray-200 p-8 font-sans selection:bg-[#4CAF50] selection:text-black">
-      <div className="max-w-[1400px] mx-auto">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>M.O.E. // COMMAND CENTER V4</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Playfair+Display:ital,wght@0,600;1,400&display=swap');
+        /* SYS-D022 STANDARDS */
+        body { font-family: 'Inter', sans-serif; background-color: #050505; color: #e0e0e0; height: 100vh; overflow: hidden; }
+        h1, h2, h3, .serif { font-family: 'Playfair Display', serif; }
+        .bg-void { background-color: #050505; }
+        .bg-surface { background-color: #111111; }
+        .border-line { border-color: #222222; }
+        .text-accent-blue { color: #3b82f6; }
+        .text-accent-green { color: #4CAF50; }
+        .text-accent-gold { color: #fbbf24; }
+        .mono { font-family: 'Courier New', monospace; letter-spacing: 0.1em; }
         
-        {/* Header Architecture */}
-        <header className="flex flex-col md:flex-row justify-between items-start md:items-end border-b border-[#222] pb-8 mb-8">
-          <div className="mb-6 md:mb-0">
-            <p className="text-[#4CAF50] font-mono text-xs font-bold uppercase tracking-[0.2em] mb-4 flex items-center gap-2">
-              <Terminal size={14} /> Access Level: Architect (S-Rank)
-            </p>
-            <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl text-white tracking-tight leading-none mb-2">
-              THE M.O.E. ARCHIVE
-            </h1>
-            <p className="text-gray-500 font-mono text-xs tracking-widest uppercase">Intelligence Core v4.3 // Live Database</p>
-          </div>
-          <div className="flex gap-4">
-            <div className="bg-[#111] border border-[#222] px-4 py-2 flex flex-col items-center justify-center">
-              <span className="text-[#4CAF50] font-mono text-lg">{libraryDatabase.length}</span>
-              <span className="text-[10px] text-gray-500 uppercase tracking-widest">Total Nodes</span>
+        button { transition: all 0.2s; border: 1px solid #222; text-transform: uppercase; }
+        button:hover:not(:disabled) { border-color: #fff; color: #fff; }
+        button:active:not(:disabled) { transform: scale(0.98); }
+        
+        input, select, textarea { 
+            background: #050505; border: 1px solid #222; padding: 0.5rem; 
+            width: 100%; outline: none; color: #fff; font-family: 'Inter', sans-serif; font-size: 12px; 
+        }
+        input:focus, select:focus, textarea:focus { border-color: #4CAF50; }
+        
+        .prospect-card { cursor: pointer; border-left: 2px solid transparent; }
+        .prospect-card:hover { background-color: #1a1a1a; }
+        .prospect-card.active { border-left-color: #4CAF50; background-color: #111; }
+        .builder-card { border-left-color: #fbbf24; }
+        
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: #050505; }
+        ::-webkit-scrollbar-thumb { background: #333; }
+        ::-webkit-scrollbar-thumb:hover { background: #555; }
+    </style>
+</head>
+<body class="flex flex-col h-screen">
+
+    <!-- GLOBAL HEADER & MATRIX TRACKER -->
+    <header class="border-b border-line p-4 md:px-8 bg-surface flex justify-between items-center shrink-0">
+        <div>
+            <h1 class="text-2xl font-bold uppercase tracking-tighter text-white">M.O.E. COMMAND CENTER</h1>
+            <p class="text-[10px] mono text-[#888] mt-1">Autonomous Inventory & Pipeline Tracker</p>
+        </div>
+        
+        <!--100:10:5:1 MATRIX TRACKER -->
+        <div class="flex gap-6 border-l border-line pl-6">
+            <div class="text-center">
+                <p class="text-[9px] mono text-[#888] uppercase">Prospects (100)</p>
+                <p id="mat-prospects" class="text-lg font-bold text-white mono">0</p>
             </div>
-          </div>
-        </header>
-
-        {/* Search & Filter Controls */}
-        <div className="bg-[#0a0a0a] border border-[#222] p-6 mb-10 shadow-lg">
-          <div className="relative mb-6">
-            <Search className="absolute left-4 top-3.5 text-gray-600" size={18} />
-            <input 
-              type="text"
-              placeholder="QUERY LEDGER BY TITLE, AUTHOR, OR ID..."
-              className="w-full bg-[#111] border border-[#333] py-3 pl-12 pr-4 font-mono text-xs uppercase tracking-widest text-white placeholder-gray-600 focus:outline-none focus:border-[#4CAF50] transition-colors"
-              onChange={(e) => setSearchTerm(e.target.value)}
-            />
-          </div>
-          
-          <div className="flex flex-wrap gap-3">
-            {filterOptions.map((filter) => (
-              <button
-                key={filter.prefix}
-                onClick={() => setActiveFilter(filter.prefix)}
-                className={`px-4 py-2 font-mono text-[10px] uppercase tracking-widest transition-all duration-300 border ${
-                  activeFilter === filter.prefix 
-                    ? 'border-[#4CAF50] text-[#4CAF50] bg-[#4CAF50]/10' 
-                    : 'border-[#333] text-gray-500 hover:border-gray-400 hover:text-gray-300 bg-transparent'
-                }`}
-              >
-                {filter.label}
-              </button>
-            ))}
-          </div>
+            <div class="text-center">
+                <p class="text-[9px] mono text-[#888] uppercase">Guests (10)</p>
+                <p id="mat-guests" class="text-lg font-bold text-accent-blue mono">0</p>
+            </div>
+            <div class="text-center">
+                <p class="text-[9px] mono text-[#888] uppercase">Customers (5)</p>
+                <p id="mat-customers" class="text-lg font-bold text-white mono">0</p>
+            </div>
+            <div class="text-center">
+                <p class="text-[9px] mono text-accent-gold uppercase">HVO Targets (1)</p>
+                <p id="mat-builders" class="text-lg font-bold text-accent-gold mono">0</p>
+            </div>
         </div>
+    </header>
 
-        {/* Master Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-          {filteredAssets.map(asset => {
-            const isOffline = asset.type === 'OFFLINE';
-            const isClient = asset.type === 'CLIENT';
+    <main class="flex flex-1 overflow-hidden">
+        <!-- LEFT PANEL: THE LEDGER (CRM) -->
+        <aside class="w-1/3 border-r border-line bg-void flex flex-col h-full">
+            <div class="p-4 border-b border-line bg-surface space-y-2">
+                <h2 class="text-[10px] font-bold uppercase text-[#888] tracking-widest">Intake Engine</h2>
+                <input type="text" id="new-name" placeholder="Prospect Name..." onkeypress="handleEnter(event)">
+                <div class="flex gap-2">
+                    <input type="text" id="new-source" placeholder="Source (e.g. KLCC)" class="w-1/2">
+                    <select id="new-goal" class="w-1/2 text-gray-400">
+                        <option value="Unspecified">Health Goal</option>
+                        <option value="Energy/Crash">3PM Energy Crash</option>
+                        <option value="Weight/Fat">Weight / Body Fat</option>
+                        <option value="Gut/Digestion">Gut / Digestion</option>
+                        <option value="Joint/Inflammation">Joints / Inflammation</option>
+                        <option value="Business/Peluang">Business / Peluang</option>
+                    </select>
+                </div>
+                <button onclick="addProspect()" class="w-full py-2 text-xs font-bold bg-[#111] hover:bg-[#222] text-white">ADD TO LEDGER +</button>
+            </div>
             
-            return (
-              <div 
-                key={asset.id} 
-                className={`p-5 flex flex-col h-full transition-all duration-300 ${
-                  isOffline ? 'bg-black border border-dashed border-[#333] opacity-60' :
-                  isClient ? 'bg-[#080808] border border-[#1a1a1a] hover:border-blue-500/50' :
-                  'bg-[#111] border border-[#222] hover:border-[#4CAF50] hover:-translate-y-1 hover:bg-[#0a0a0a]'
-                }`}
-              >
-                <div className="flex justify-between items-center mb-4">
-                  <span className={`font-mono text-[10px] font-bold tracking-widest ${
-                    isOffline ? 'text-gray-600' :
-                    isClient ? 'text-blue-400' :
-                    'text-[#4CAF50]'
-                  }`}>
-                    {asset.id}
-                  </span>
-                  <span className={`text-[9px] px-2 py-0.5 rounded-sm uppercase tracking-widest border ${
-                    isOffline ? 'bg-[#111] text-gray-500 border-[#333]' :
-                    isClient ? 'bg-blue-900/20 text-blue-400 border-blue-900/50' :
-                    'bg-[#4CAF50]/10 text-[#4CAF50] border-[#4CAF50]/30'
-                  }`}>
-                    {asset.type}
-                  </span>
-                </div>
+            <div class="flex-1 overflow-y-auto p-2 space-y-1" id="roster-list">
+                <!-- Prospect list injected here via JS -->
+            </div>
+            
+            <div class="p-4 border-t border-line bg-surface">
+                <button id="sync-btn" onclick="pushToCloud()" class="w-full py-3 text-[10px] font-bold bg-[#111] text-accent-green border-line hover:border-accent-green">
+                    Sync to Google Sheets (Cloud)
+                </button>
+            </div>
+        </aside>
+
+        <!-- RIGHT PANEL: THE LOGIC SIMULATOR & COMMAND -->
+        <section class="w-2/3 bg-surface flex flex-col relative overflow-y-auto" id="gate-panel">
+            <div class="h-full flex items-center justify-center text-[#555] text-sm font-mono tracking-widest uppercase">
+                Select an initiate from the ledger to deploy logic gates.
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // ARCHITECT NOTE: Paste your Google Apps Script Web App URL here
+        const GOOGLE_SHEET_WEBHOOK_URL = 'YOUR_GOOGLE_APPS_SCRIPT_URL_HERE';
+
+        // STATE MANAGEMENT
+        let state = JSON.parse(localStorage.getItem('moe_crm_v4')) || { 
+            prospects: [],
+            selectedId: null 
+        };
+
+        // THE ASCENSION LOGIC TREE
+        const logicTree = {
+            'start': { title: "Gate 1: The Intercept", desc: "Initiate contact. Scanner or VIP Passports?", script: "What is your biggest physical friction?", actions: [
+                { label: "Mobile (VIP Cards Only)", next: '1a', color: 'text-white' },
+                { label: "Stationed (Scanner on Hand)", next: '1b', color: 'text-accent-blue' },
+                { label: "Hard Reject (Dead Lead)", next: 'rejected', color: 'text-[#ff4444]' }
+            ]},
+            '1a': { title: "Gate 1A: Lead Capture & Book", desc: "Secure WhatsApp number.", script: "I'm handing out VIP Passports to fix that 3 PM crash. What's your WhatsApp?", actions: [
+                { label: "Number Secured. Booked.", next: 'triage', color: 'text-accent-green' },
+                { label: "Flaked / Fake Number", next: 'rejected', color: 'text-[#ff4444]' }
+            ]},
+            '1b': { title: "Gate 1B: Immediate Triage", desc: "Trade 'Liquid Trust' for an immediate scan.", script: "While you drink that, step on this scale.", actions: [
+                { label: "Scan Completed.", next: 'triage', color: 'text-accent-green' }
+            ]},
+            'triage': { title: "Gate 2: Iron Skeleton Triage", desc: "Extract Magic Number & Execute Visceral Inversion.", script: "Looking at your visceral fat, your engine is aging 10 years faster than your calendar age.", actions: [
+                { label: "Proceed to Bayanihan Close", next: 'close', color: 'text-white' }
+            ]},
+            'close': { title: "Gate 3: The Value Close", desc: "Offer the Pass. Fuel is the only cost.", script: "Consultation is free, just cover the physical fuel.", actions: [
+                { label: "Payment Secured (Customer)", next: 'ascension', color: 'text-accent-green' },
+                { label: "Needs Follow-up", next: 'followup', color: 'text-[#ff4444]' }
+            ]},
+            'followup': { title: "Holding Pattern: Follow-up", desc: "Deploy AETS check-ins.", script: "I'm sending you a 1-minute breakdown on WhatsApp.", actions: [
+                { label: "Resurrected: Payment Secured", next: 'ascension', color: 'text-accent-green' },
+                { label: "Dead Lead", next: 'rejected', color: 'text-[#ff4444]' }
+            ]},
+            'ascension': { title: "Gate 4: Active Customer", desc: "Plug them into the Ecosystem.", script: "I'm adding you to the VIP guest list for our Shake Party.", actions: [
+                { label: "Client Plugged into Ecosystem", next: 'complete', color: 'text-accent-blue' }
+            ]},
+            'complete': { title: "Protocol Complete", desc: "Node active. Monitor for Builder triggers.", script: "Watch for HVO signals.", actions: [] },
+            'rejected': { title: "Lead Rejected", desc: "Terminated.", script: "10:1 Mathematics of Detachment.", actions: [
+                { label: "Re-engage Lead", next: 'start', color: 'text-white' }
+            ]}
+        };
+
+        const rosterList = document.getElementById('roster-list');
+        const gatePanel = document.getElementById('gate-panel');
+
+        function handleEnter(e) { if(e.key === 'Enter') addProspect(); }
+
+        function addProspect() {
+            const name = document.getElementById('new-name').value.trim();
+            const source = document.getElementById('new-source').value.trim() || 'Unknown';
+            const goal = document.getElementById('new-goal').value;
+            if(!name) return;
+
+            const newLead = {
+                id: Date.now(), name, source, goal, sts: false, stage: 'start',
+                dateAdded: new Date().toISOString(), notes: "",
+                metrics: [], // LOSSLESS CRM: Store scan history [{date, age, fat}]
+                isBuilder: false // PREDICTIVE PIPELINE: HVO Signal
+            };
+
+            state.prospects.unshift(newLead);
+            state.selectedId = newLead.id;
+            
+            document.getElementById('new-name').value = '';
+            document.getElementById('new-source').value = '';
+            document.getElementById('new-goal').value = 'Unspecified';
+            saveAndRender();
+        }
+
+        function selectProspect(id) {
+            if(state.selectedId) {
+                const noteBox = document.getElementById('cadence-journal');
+                const currentProspect = state.prospects.find(p => p.id === state.selectedId);
+                if(currentProspect && noteBox) currentProspect.notes = noteBox.value;
+            }
+            state.selectedId = id;
+            saveAndRender();
+        }
+
+        function advanceLead(nextStage) {
+            const prospect = state.prospects.find(p => p.id === state.selectedId);
+            if (prospect) {
+                prospect.stage = nextStage;
+                // If they just became active, timestamp it for Inventory tracking
+                if(nextStage === 'ascension' && !prospect.activeDate) {
+                    prospect.activeDate = new Date().toISOString();
+                }
+                saveAndRender();
+            }
+        }
+
+        function toggleSTS() {
+            const prospect = state.prospects.find(p => p.id === state.selectedId);
+            if(prospect) { prospect.sts = !prospect.sts; saveAndRender(); }
+        }
+
+        function toggleBuilder() {
+            const prospect = state.prospects.find(p => p.id === state.selectedId);
+            if(prospect) { prospect.isBuilder = !prospect.isBuilder; saveAndRender(); }
+        }
+
+        function addMetric() {
+            const prospect = state.prospects.find(p => p.id === state.selectedId);
+            const age = document.getElementById('metric-age').value;
+            const fat = document.getElementById('metric-fat').value;
+            
+            if(prospect && age && fat) {
+                if(!prospect.metrics) prospect.metrics = [];
+                prospect.metrics.push({ date: new Date().toLocaleDateString(), age: parseInt(age), fat: parseFloat(fat) });
+                saveAndRender();
+            }
+        }
+
+        function saveNotes() {
+            const prospect = state.prospects.find(p => p.id === state.selectedId);
+            const noteBox = document.getElementById('cadence-journal');
+            if (prospect && noteBox) { prospect.notes = noteBox.value; saveAndRender(); }
+        }
+
+        function deleteProspect(id) {
+            if(confirm("Delete this prospect permanently?")) {
+                state.prospects = state.prospects.filter(p => p.id !== id);
+                if (state.selectedId === id) state.selectedId = null;
+                saveAndRender();
+            }
+        }
+
+        // --- AUTOMATED CLOUD SYNC (THE BRIDGE) ---
+        async function pushToCloud() {
+            const btn = document.getElementById('sync-btn');
+            if (state.prospects.length === 0) return alert("Roster is empty.");
+            
+            if(state.selectedId) {
+                const noteBox = document.getElementById('cadence-journal');
+                if (noteBox) state.prospects.find(p => p.id === state.selectedId).notes = noteBox.value;
+            }
+            saveAndRender();
+
+            if (GOOGLE_SHEET_WEBHOOK_URL === 'YOUR_GOOGLE_APPS_SCRIPT_URL_HERE') {
+                alert("SYSTEM HALT: You must paste your Google Apps Script URL into the code first.");
+                return;
+            }
+
+            btn.innerText = "SYNCING...";
+            btn.classList.add('animate-pulse');
+
+            try {
+                // We send the most recently updated prospect, or all of them. 
+                // For this architecture, we send the whole active roster to sync.
+                const payload = state.prospects.map(p => ({
+                    date: p.dateAdded, name: p.name, source: p.source, goal: p.goal, 
+                    stage: p.stage, isBuilder: p.isBuilder, sts: p.sts
+                }));
+
+                await fetch(GOOGLE_SHEET_WEBHOOK_URL, {
+                    method: 'POST',
+                    mode: 'no-cors', // Bypasses CORS issues for Google Scripts
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
                 
-                <h3 className={`font-serif text-lg leading-tight mb-2 ${isOffline ? 'text-gray-500' : 'text-gray-100'}`}>
-                  {asset.title}
-                </h3>
+                btn.innerText = "SYNC COMPLETE";
+                setTimeout(() => btn.innerText = "Sync to Google Sheets (Cloud)", 3000);
+            } catch (error) {
+                console.error("Sync Failed:", error);
+                btn.innerText = "SYNC FAILED - CHECK CONSOLE";
+            }
+        }
+
+        function saveAndRender() {
+            localStorage.setItem('moe_crm_v4', JSON.stringify(state));
+            renderRoster();
+            renderLogicGate();
+            updateMatrix();
+        }
+
+        function updateMatrix() {
+            let pCount = state.prospects.length;
+            let gCount = state.prospects.filter(p => ['triage', 'close', 'followup', 'ascension', 'complete'].includes(p.stage) || p.sts).length;
+            let cCount = state.prospects.filter(p => ['ascension', 'complete'].includes(p.stage)).length;
+            let bCount = state.prospects.filter(p => p.isBuilder).length;
+
+            document.getElementById('mat-prospects').innerText = pCount;
+            document.getElementById('mat-guests').innerText = gCount;
+            document.getElementById('mat-customers').innerText = cCount;
+            document.getElementById('mat-builders').innerText = bCount;
+        }
+
+        function checkInventoryStatus(prospect) {
+            if(!prospect.activeDate || (prospect.stage !== 'ascension' && prospect.stage !== 'complete')) return null;
+            const daysActive = Math.floor((new Date() - new Date(prospect.activeDate)) / (1000 * 60 * 60 * 24));
+            if(daysActive >= 21) return '<span class="text-[9px] bg-red-900/50 text-red-400 px-1 ml-1 rounded">REPLENISH</span>';
+            return '';
+        }
+
+        function renderRoster() {
+            rosterList.innerHTML = '';
+            state.prospects.forEach(p => {
+                let badgeColor = 'bg-[#222] text-[#888]';
+                if(p.stage === 'ascension') badgeColor = 'bg-[#3b82f6]/20 text-[#3b82f6]';
+                if(p.stage === 'complete') badgeColor = 'bg-[#4CAF50]/20 text-[#4CAF50]';
+                if(p.stage === 'rejected') badgeColor = 'bg-[#ff4444]/20 text-[#ff4444]';
                 
-                <div className="mt-auto pt-4 flex justify-between items-end border-t border-[#222]/50">
-                  <span className="font-sans text-xs text-gray-500">{asset.author}</span>
-                  <span className="font-mono text-[9px] text-gray-600 uppercase bg-[#000] px-1.5 py-0.5">{asset.category}</span>
+                const isSelected = p.id === state.selectedId;
+                const builderClass = p.isBuilder ? 'builder-card' : '';
+                const invStatus = checkInventoryStatus(p) || '';
+
+                const div = document.createElement('div');
+                div.className = `prospect-card p-3 flex justify-between items-center ${isSelected ? 'active' : ''} ${builderClass}`;
+                div.onclick = () => selectProspect(p.id);
+                div.innerHTML = `
+                    <div>
+                        <p class="text-sm font-bold uppercase ${p.isBuilder ? 'text-accent-gold' : 'text-white'}">${p.name}</p>
+                        <p class="text-[9px] mono mt-1 ${badgeColor} inline-block px-1 rounded-sm uppercase">${p.stage}</p>
+                        ${p.sts ? `<span class="text-[9px] mono bg-purple-900/40 text-purple-400 px-1 rounded-sm ml-1">STS</span>` : ''}
+                        ${invStatus}
+                    </div>
+                    <button onclick="event.stopPropagation(); deleteProspect(${p.id})" class="text-[10px] text-[#555] hover:text-red-500 border-none px-2">X</button>
+                `;
+                rosterList.appendChild(div);
+            });
+        }
+
+        function checkPivotAlert(metrics) {
+            if(!metrics || metrics.length < 2) return '';
+            const latest = metrics[metrics.length - 1];
+            const previous = metrics[metrics.length - 2];
+            // If visceral fat is the same or higher on a subsequent scan, flag for pivot
+            if(latest.fat >= previous.fat) {
+                return `<div class="bg-red-900/30 border border-red-500 text-red-400 p-2 text-[10px] uppercase font-bold text-center mt-2 animate-pulse">⚠️ STRATEGY PIVOT REQUIRED: METRICS STALLED</div>`;
+            }
+            return `<div class="bg-green-900/30 border border-green-500 text-green-400 p-2 text-[10px] uppercase font-bold text-center mt-2">METRICS OPTIMIZING</div>`;
+        }
+
+        function renderLogicGate() {
+            if(!state.selectedId) {
+                gatePanel.innerHTML = `<div class="h-full flex items-center justify-center text-[#555] text-sm mono uppercase">Select an initiate from the ledger to deploy logic gates.</div>`;
+                return;
+            }
+
+            const prospect = state.prospects.find(p => p.id === state.selectedId);
+            const step = logicTree[prospect.stage];
+            const stsBtnColor = prospect.sts ? 'bg-purple-900/50 text-purple-300 border-purple-500' : 'bg-[#111] text-[#555] border-line';
+            const builderBtnColor = prospect.isBuilder ? 'bg-yellow-900/50 text-yellow-300 border-yellow-500' : 'bg-[#111] text-[#555] border-line';
+            const pivotAlert = checkPivotAlert(prospect.metrics);
+
+            let metricsHtml = (prospect.metrics || []).map(m => `<div class="flex justify-between text-xs border-b border-[#222] py-1"><span class="text-[#888]">${m.date}</span><span>Age: ${m.age}</span><span class="text-accent-blue">VF: ${m.fat}</span></div>`).join('');
+
+            let html = `
+                <!-- PROFILE HEADER -->
+                <div class="p-8 border-b border-line bg-void flex justify-between items-start">
+                    <div>
+                        <p class="text-[10px] text-[#888] mono uppercase tracking-widest mb-1">Active Target Profile</p>
+                        <h2 class="text-3xl font-bold uppercase ${prospect.isBuilder ? 'text-accent-gold' : 'text-white'} tracking-tighter mb-3">${prospect.name}</h2>
+                        <div class="flex gap-2 text-[10px] mono uppercase">
+                            <span class="bg-[#222] text-[#aaa] px-2 py-1 rounded-sm">Src: ${prospect.source}</span>
+                            <span class="bg-[#222] text-[#aaa] px-2 py-1 rounded-sm">Obj: ${prospect.goal}</span>
+                        </div>
+                    </div>
+                    <div class="flex flex-col gap-2">
+                        <button onclick="toggleSTS()" class="px-4 py-2 text-[10px] font-bold uppercase tracking-widest ${stsBtnColor}">
+                            ${prospect.sts ? ' STS Attended' : 'Mark STS Attended'}
+                        </button>
+                        <button onclick="toggleBuilder()" class="px-4 py-2 text-[10px] font-bold uppercase tracking-widest ${builderBtnColor}">
+                            ${prospect.isBuilder ? ' HVO Confirmed' : 'Mark as HVO Builder'}
+                        </button>
+                    </div>
                 </div>
-              </div>
-            );
-          })}
-        </div>
 
-        {filteredAssets.length === 0 && (
-          <div className="text-center py-20 border border-dashed border-[#333]">
-            <Database className="mx-auto mb-4 text-gray-700" size={32} />
-            <p className="font-mono text-sm text-gray-500 tracking-widest">NO ASSETS FOUND FOR THIS QUERY</p>
-          </div>
-        )}
+                <div class="flex-1 overflow-y-auto flex">
+                    <!-- LEFT COL: LOGIC & SCRIPT -->
+                    <div class="w-2/3 border-r border-line p-8 flex flex-col">
+                        <div class="mb-8">
+                            <p class="text-[10px] mono text-[#888] uppercase mb-2">Current Pipeline Protocol</p>
+                            <h3 class="text-2xl font-bold text-white mb-3 uppercase tracking-tighter serif">${step.title}</h3>
+                            <p class="text-sm text-[#aaa] leading-relaxed">${step.desc}</p>
+                        </div>
+                        
+                        ${step.script ? `
+                        <div class="border-l-2 border-accent-blue pl-4 mb-8 bg-accent-blue/5 p-4">
+                            <p class="text-[9px] mono text-accent-blue uppercase tracking-widest mb-2">Execution Script</p>
+                            <p class="text-sm text-white italic">"${step.script}"</p>
+                        </div>` : ''}
 
-      </div>
-    </div>
-  );
-};
+                        <div class="space-y-3 mb-10">
+                            ${step.actions.map(btn => `
+                                <button onclick="advanceLead('${btn.next}')" class="w-full bg-[#111] border border-line p-4 text-xs font-bold uppercase tracking-widest ${btn.color} hover:bg-[#1a1a1a] text-left">
+                                    > ${btn.label}
+                                </button>
+                            `).join('')}
+                        </div>
 
-export default MOELibraryV4_3;
+                        <!-- CADENCE JOURNAL -->
+                        <div class="mt-auto border-t border-line pt-6">
+                            <div class="flex justify-between items-center mb-2">
+                                <p class="text-[10px] mono text-[#888] uppercase">Target Reflection Journal</p>
+                            </div>
+                            <textarea id="cadence-journal" onblur="saveNotes()" class="w-full h-24 text-xs" placeholder="Log engagement details...">${prospect.notes || ''}</textarea>
+                        </div>
+                    </div>
+
+                    <!-- RIGHT COL: LOSSLESS CRM METRICS -->
+                    <div class="w-1/3 p-6 bg-[#0a0a0a] flex flex-col">
+                        <p class="text-[10px] mono text-[#888] uppercase tracking-widest mb-4 border-b border-[#222] pb-2">Lossless CRM (Scans)</p>
+                        
+                        <div class="space-y-2 mb-4">
+                            <input type="number" id="metric-age" placeholder="Body Age" class="text-center text-lg py-1">
+                            <input type="number" id="metric-fat" placeholder="Visceral Fat" class="text-center text-lg py-1">
+                            <button onclick="addMetric()" class="w-full py-2 bg-[#222] text-xs font-bold hover:bg-[#333] text-white">Log Scan</button>
+                        </div>
+
+                        <div class="flex-1 overflow-y-auto space-y-1 mb-4">
+                            ${metricsHtml || '<p class="text-xs text-[#555] text-center mt-4">No scan data logged.</p>'}
+                        </div>
+
+                        ${pivotAlert}
+                    </div>
+                </div>
+            `;
+            gatePanel.innerHTML = html;
+        }
+
+        // INIT
+        saveAndRender();
+    </script>
+</body>
+</html>
